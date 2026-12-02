@@ -7,6 +7,7 @@ import {
   Code2, Monitor, Radio, Music2
 } from 'lucide-react';
 import './style.css';
+import Equalizer from './Equalizer';
 
 const projects = [
   {
@@ -64,14 +65,6 @@ function WindowBar({ title, icon: Icon, onMinimize, onClose, extra }) {
   );
 }
 
-function Equalizer({ active }) {
-  const heights = [22, 38, 57, 34, 72, 48, 86, 55, 30, 66, 42, 78, 50, 28, 62, 44, 82, 36, 58, 25, 70, 46, 32, 60];
-  return (
-    <div className={`eq-bars ${active ? 'is-active' : ''}`} aria-label="Эквалайзер">
-      {heights.map((height, i) => <span key={i} style={{ '--h': `${height}%`, '--delay': `${i * 37}ms` }} />)}
-    </div>
-  );
-}
 
 function MainPlayer({ currentTrack, playing, setPlaying, onNext, onPrev, volume, setVolume, activeSection, onSelect }) {
   const [muted, setMuted] = useState(false);

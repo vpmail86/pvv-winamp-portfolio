@@ -211,3 +211,103 @@ button { color: inherit; }
   .volume-control input { width:65px; }
   .playlist-heading,.playlist-row { grid-template-columns:20px minmax(0,1fr) 65px 30px; }
 }
+
+/* Authentic Winamp 2.x spectrum analyzer */
+.visualizer-wrap {
+  margin-top: 10px;
+  padding: 7px 8px 6px;
+  border: 1px solid #080b08;
+  background: #080b08;
+  box-shadow: inset 0 0 0 1px #303a2d, inset 0 0 12px #000;
+}
+.visualizer-head {
+  color: #82966d;
+  font: 8px var(--mono);
+  letter-spacing: .08em;
+  padding: 0 1px 5px;
+}
+.visualizer-head span:last-child {
+  color: #647a53;
+}
+.winamp-spectrum {
+  height: 75px;
+  position: relative;
+  overflow: hidden;
+  padding: 5px 5px 4px 24px;
+  background: #050805;
+  border: 1px solid #263522;
+  box-shadow: inset 0 0 9px #000;
+}
+.spectrum-scale {
+  position: absolute;
+  inset: 5px auto 4px 3px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #526448;
+  font: 6px/1 var(--mono);
+  user-select: none;
+}
+.spectrum-bars {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(19, minmax(0, 1fr));
+  align-items: end;
+  gap: 3px;
+  padding: 0 1px;
+}
+.spectrum-column {
+  height: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  gap: 2px;
+  transform: scaleY(var(--rest-level));
+  transform-origin: bottom;
+  will-change: transform;
+}
+.spectrum-segment {
+  display: block;
+  flex: 1 1 0;
+  min-height: 2px;
+  background: #244b16;
+  box-shadow: 0 0 2px #3a8b1e55;
+}
+.spectrum-segment:nth-child(-n+10) {
+  background: #37a51b;
+  box-shadow: 0 0 3px #4bd51c55;
+}
+.spectrum-segment:nth-child(n+11):nth-child(-n+13) {
+  background: #8cae16;
+  box-shadow: 0 0 3px #c2d51c44;
+}
+.spectrum-segment:nth-child(n+14) {
+  background: #a64b13;
+  box-shadow: 0 0 3px #ed5b1644;
+}
+.spectrum-column.is-playing,
+.is-playing .spectrum-column {
+  animation: winamp-spectrum-bounce .58s steps(5, end) infinite alternate;
+  animation-delay: var(--delay);
+}
+.is-stopped .spectrum-column {
+  transform: scaleY(var(--rest-level));
+  animation: none;
+}
+@keyframes winamp-spectrum-bounce {
+  0% { transform: scaleY(calc(var(--level) * .48)); }
+  35% { transform: scaleY(var(--level)); }
+  70% { transform: scaleY(calc(var(--level) * .72)); }
+  100% { transform: scaleY(calc(var(--level) * .9)); }
+}
+.spectrum-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 2px 0;
+  color: #647a53;
+  font: 7px var(--mono);
+  letter-spacing: .08em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-playing .spectrum-column { animation: none; transform: scaleY(var(--level)); }
+}
